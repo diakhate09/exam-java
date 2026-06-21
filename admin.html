@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fast Burger — Tableau de bord</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="admin-page" id="admin-body" style="visibility:hidden">
+  <div id="toast-root"></div>
+
+  <header class="admin-header">
+    <a class="brand" href="index.html"><span class="brand-mark">FB</span> Fast&nbsp;Burger</a>
+    <div class="admin-header__right">
+      <span class="admin-whoami" id="admin-whoami">—</span>
+      <button class="btn btn-ghost btn-sm" id="logout-btn">Déconnexion</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <section class="admin-stats" id="admin-stats" aria-label="Statistiques">
+      <!-- généré en JS -->
+    </section>
+
+    <div class="admin-grid">
+
+      <section class="surface admin-form-card" aria-labelledby="form-title">
+        <h2 id="form-title" class="card-title">Ajouter un produit</h2>
+        <p class="card-subtitle" id="form-subtitle">Renseignez les informations du plat à ajouter au menu.</p>
+
+        <form id="product-form" novalidate>
+          <input type="hidden" id="product-id" value="" />
+
+          <div class="field" id="field-nom">
+            <label for="nom">Nom du produit</label>
+            <input type="text" id="nom" placeholder="Ex. Hamburger" />
+            <span class="field-error">Le nom est obligatoire.</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field" id="field-prix">
+              <label for="prix">Prix (FCFA)</label>
+              <input type="number" id="prix" min="0" step="50" placeholder="Ex. 2500" />
+              <span class="field-error">Indiquez un prix valide.</span>
+            </div>
+            <div class="field" id="field-stock">
+              <label for="stock">Stock disponible</label>
+              <input type="number" id="stock" min="0" step="1" placeholder="Ex. 20" />
+              <span class="field-error">Indiquez un stock valide.</span>
+            </div>
+          </div>
+
+          <div class="field" id="field-categorie">
+            <label for="categorie">Catégorie</label>
+            <input type="text" id="categorie" list="categorie-suggestions" placeholder="Ex. Sandwich" />
+            <datalist id="categorie-suggestions">
+              <option value="Sandwich"></option>
+              <option value="Pizza"></option>
+              <option value="Boissons"></option>
+              <option value="Desserts"></option>
+            </datalist>
+            <span class="field-error">La catégorie est obligatoire.</span>
+          </div>
+
+          <div class="field">
+            <label for="image">Lien de la photo (URL, optionnel)</label>
+            <input type="url" id="image" placeholder="https://exemple.com/photo.jpg" />
+            <span class="field-hint">Collez simplement un lien d'image trouvé sur le web.</span>
+          </div>
+
+          <div class="image-preview" id="image-preview">
+            <span id="image-preview-placeholder">🍔<br>Aperçu de la photo</span>
+            <img id="image-preview-img" alt="" referrerpolicy="no-referrer" hidden />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block" id="product-submit">Ajouter le produit</button>
+            <button type="button" class="btn btn-ghost btn-block" id="cancel-edit" hidden>Annuler la modification</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-list-card">
+        <div class="admin-list-head">
+          <h2 class="card-title">Produits du menu</h2>
+          <input type="search" id="admin-search" class="admin-search" placeholder="🔍 Rechercher un produit…" />
+        </div>
+
+        <div id="product-list" class="product-table" aria-live="polite">
+          <!-- généré en JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Confirmation de suppression -->
+  <div class="modal-overlay" id="confirm-overlay" hidden>
+    <div class="modal-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+      <h3 id="confirm-title">Supprimer ce produit ?</h3>
+      <p id="confirm-text" class="card-subtitle">Cette action est irréversible.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-block" id="confirm-cancel">Annuler</button>
+        <button class="btn btn-danger btn-block" id="confirm-delete">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="ui.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

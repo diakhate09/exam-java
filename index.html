@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fast Burger — Accueil</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div id="toast-root"></div>
+
+  <header class="auth-topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">FB</span> Fast&nbsp;Burger</a>
+    <span class="eyebrow">Application de gestion</span>
+  </header>
+
+  <main class="auth-split">
+
+    <section class="auth-panel auth-panel--client">
+      <div class="auth-panel__inner">
+        <p class="eyebrow eyebrow--light">Comptoir</p>
+        <h1 class="auth-title">Envie d'un<br>bon repas&nbsp;?</h1>
+        <p class="auth-lead auth-lead--light">
+          Parcourez le menu, composez votre commande et ajustez vos quantités
+          en toute simplicité. Aucun compte n'est nécessaire.
+        </p>
+        <a href="client.html" class="btn btn-outline-light btn-block">Voir le menu →</a>
+      </div>
+      <div class="auth-panel__ticket-deco" aria-hidden="true">
+        <span>HAMBURGER</span><span>PIZZA</span><span>BOISSON</span><span>DESSERT</span>
+      </div>
+    </section>
+
+    <section class="auth-panel auth-panel--admin">
+      <div class="auth-panel__inner">
+        <p class="eyebrow">🔒 Accès réservé</p>
+        <h2 class="auth-subtitle">Espace administrateur</h2>
+        <p class="auth-lead">
+          Connectez-vous pour gérer le menu, les stocks et suivre l'activité du comptoir.
+        </p>
+
+        <form id="login-form" novalidate autocomplete="off">
+          <div class="field" id="field-email">
+            <label for="email">Adresse e-mail</label>
+            <input type="email" id="email" name="email" autocomplete="off" placeholder="votre@email.com" />
+            <span class="field-error" id="error-email">Veuillez saisir une adresse e-mail.</span>
+          </div>
+
+          <div class="field" id="field-password">
+            <label for="password">Mot de passe</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" autocomplete="off" placeholder="••••••••" />
+              <button type="button" class="password-toggle" id="toggle-password" aria-label="Afficher le mot de passe">👁</button>
+            </div>
+            <span class="field-error" id="error-password">Veuillez saisir un mot de passe.</span>
+          </div>
+
+          <p id="login-error" class="login-error" hidden>⚠ Adresse e-mail ou mot de passe incorrect.</p>
+
+          <button type="submit" class="btn btn-primary btn-block" id="login-submit">Se connecter</button>
+        </form>
+
+        <p id="already-logged" class="already-logged" hidden>
+          Vous êtes déjà connecté(e) en tant qu'administrateur.
+          <a href="admin.html">Aller au tableau de bord →</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="auth-footer">
+    <p>Fast Burger — application de gestion de fast-food (menu, stock, panier &amp; commandes).</p>
+  </footer>
+
+  <script src="database.js"></script>
+  <script src="ui.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

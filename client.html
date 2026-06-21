@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fast Burger — Menu</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="client-page">
+  <div id="toast-root"></div>
+
+  <header class="client-header">
+    <a class="brand" href="index.html"><span class="brand-mark">FB</span> Fast&nbsp;Burger</a>
+
+    <div class="client-header__stats" aria-label="Statistiques">
+      <span>🍽️ <strong id="stat-products">0</strong> produits</span>
+      <span>🛒 <strong id="stat-cart-count">0</strong> dans le panier</span>
+      <span>💰 <strong id="stat-cart-total">0 FCFA</strong></span>
+    </div>
+
+    <a href="index.html" class="btn btn-ghost btn-sm client-header__admin-link">Espace admin</a>
+  </header>
+
+  <div class="client-toolbar">
+    <input type="search" id="search-input" class="client-search" placeholder="🔍 Rechercher un produit…" />
+    <div class="category-filters" id="category-filters" role="tablist" aria-label="Filtrer par catégorie">
+      <!-- généré en JS -->
+    </div>
+  </div>
+
+  <main class="client-layout">
+    <section class="menu-section" id="menu-section" aria-label="Menu">
+      <!-- généré en JS -->
+    </section>
+
+    <aside class="cart-section" id="cart-section" aria-label="Panier">
+      <div class="cart-ticket">
+        <div class="cart-ticket__head">
+          <h2>🧾 Votre commande</h2>
+          <span class="cart-ticket__date" id="ticket-date"></span>
+        </div>
+
+        <div class="cart-ticket__lines" id="cart-lines">
+          <!-- généré en JS -->
+        </div>
+
+        <div class="cart-ticket__total">
+          <span>Total</span>
+          <span id="cart-total">0 FCFA</span>
+        </div>
+
+        <div class="cart-ticket__actions">
+          <button class="btn btn-ghost btn-block" id="clear-cart-btn">Vider le panier</button>
+          <button class="btn btn-primary btn-block" id="checkout-btn">Générer la facture</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <button class="mobile-cart-fab" id="mobile-cart-fab" hidden>
+    🛒 <span id="fab-count">0</span> article(s) · <span id="fab-total">0 FCFA</span>
+  </button>
+
+  <!-- Facture -->
+  <div class="modal-overlay" id="invoice-overlay" hidden>
+    <div class="modal-box invoice-box">
+      <div id="invoice-content"><!-- généré en JS --></div>
+      <div class="invoice-actions">
+        <button class="btn btn-ghost btn-block" id="invoice-close">Continuer mes achats</button>
+        <button class="btn btn-secondary btn-block" id="invoice-print">🖨️ Imprimer</button>
+        <button class="btn btn-primary btn-block" id="invoice-validate">Valider la commande</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation vider le panier -->
+  <div class="modal-overlay" id="clear-overlay" hidden>
+    <div class="modal-box" role="alertdialog" aria-modal="true">
+      <h3>Vider le panier ?</h3>
+      <p class="card-subtitle">Les quantités seront remises en stock.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost btn-block" id="clear-cancel">Annuler</button>
+        <button class="btn btn-danger btn-block" id="clear-confirm">Vider</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="database.js"></script>
+  <script src="ui.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
